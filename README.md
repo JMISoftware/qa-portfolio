@@ -7,7 +7,7 @@ Pruebas automatizadas con reportes publicados en GitHub Pages.
 | Suite | Estado |
 |---|---|
 | E2E web (SauceDemo) | Lista |
-| API (restful-booker) | Pendiente |
+| API (restful-booker) | Lista |
 | Accesibilidad y rendimiento | Pendiente |
 | Regresión visual | Pendiente |
 
