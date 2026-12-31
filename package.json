@@ -1,0 +1,6 @@
+{
+  "name": "qa-portfolio",
+  "private": true,
+  "scripts": { "test:e2e": "playwright test --project=e2e" },
+  "devDependencies": { "@playwright/test": "1.56.1", "@types/node": "24.0.0", "typescript": "5.9.3" }
+}
