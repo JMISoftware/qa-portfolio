@@ -17,6 +17,11 @@ jobs:
       - run: npx tsc
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Lighthouse
+        if: ${{ !cancelled() }}
+        run: |
+          npx --yes @lhci/cli@0.15.1 autorun
+          cp "$(ls playwright-report/lighthouse/*.report.html | head -n 1)" playwright-report/lighthouse.html
       - uses: actions/upload-pages-artifact@v5
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         with:

@@ -4,7 +4,13 @@
   "scripts": {
     "test": "playwright test",
     "test:e2e": "playwright test --project=e2e",
-    "test:api": "playwright test --project=api"
+    "test:api": "playwright test --project=api",
+    "test:a11y": "playwright test --project=a11y"
   },
-  "devDependencies": { "@playwright/test": "1.56.1", "@types/node": "24.0.0", "typescript": "5.9.3" }
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "24.0.0",
+    "typescript": "5.9.3",
+    "@axe-core/playwright": "4.10.2"
+  }
 }

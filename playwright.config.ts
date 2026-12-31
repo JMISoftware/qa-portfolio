@@ -12,6 +12,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
+    { name: 'a11y', testDir: './tests/a11y', use: { ...devices['Desktop Chrome'] } },
     {
       name: 'e2e',
       testDir: './tests/e2e',

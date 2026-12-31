@@ -8,7 +8,7 @@ Pruebas automatizadas con reportes publicados en GitHub Pages.
 |---|---|
 | E2E web (SauceDemo) | Lista |
 | API (restful-booker) | Lista |
-| Accesibilidad y rendimiento | Pendiente |
+| Accesibilidad y rendimiento | Lista |
 | Regresión visual | Pendiente |
 
 ## Ejecutar en local
