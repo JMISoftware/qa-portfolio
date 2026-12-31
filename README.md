@@ -2,7 +2,7 @@
 
 Pruebas automatizadas con reportes publicados en GitHub Pages.
 
-**Reporte en vivo:** https://TU_USUARIO.github.io/qa-portfolio/
+**Reporte en vivo:** https://JMISoftware.github.io/qa-portfolio/
 
 | Suite | Estado |
 |---|---|
@@ -14,4 +14,4 @@ Pruebas automatizadas con reportes publicados en GitHub Pages.
 ## Ejecutar en local
     npm install
     npx playwright install chromium
-    npm run test:e2e
+    npm test
