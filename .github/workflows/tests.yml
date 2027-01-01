@@ -13,24 +13,25 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm install
-      - run: npx tsc
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Lighthouse
-        if: ${{ !cancelled() }}
+        if: success()
         run: |
           npx --yes @lhci/cli@0.15.1 autorun
           cp "$(ls playwright-report/lighthouse/*.report.html | head -n 1)" playwright-report/lighthouse.html
       - uses: actions/upload-pages-artifact@v5
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        if: success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: playwright-report
 
   deploy:
     needs: test
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
+    if: ${{ needs.test.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
